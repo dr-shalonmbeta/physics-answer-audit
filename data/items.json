@@ -1,0 +1,236 @@
+[
+  {
+    "id": "heat_mode",
+    "question": "Rod with ends at zero, initial profile U sin(pi x/L), diffusivity D. Find u(x,t).",
+    "reference": "U*sin(pi*x/L)*exp(-D*pi^2*t/L^2)",
+    "symbols": {
+      "U": "positive",
+      "x": "positive",
+      "L": "positive",
+      "D": "positive",
+      "t": "positive"
+    },
+    "dims": {
+      "U": {
+        "K": 1
+      },
+      "x": {
+        "L": 1
+      },
+      "L": {
+        "L": 1
+      },
+      "t": {
+        "T": 1
+      },
+      "D": {
+        "L": 2,
+        "T": -1
+      }
+    },
+    "answer_dims": {
+      "K": 1
+    },
+    "governing": "diff(u,t)-D*diff(u,x,2)",
+    "conditions": [
+      {
+        "at": {
+          "x": "0"
+        },
+        "equals": "0"
+      },
+      {
+        "at": {
+          "x": "L"
+        },
+        "equals": "0"
+      },
+      {
+        "at": {
+          "t": "0"
+        },
+        "equals": "U*sin(pi*x/L)"
+      }
+    ]
+  },
+  {
+    "id": "well_energy",
+    "question": "Energy levels of a particle of mass m in an infinite well of width a (h is the reduced Planck constant).",
+    "reference": "n^2*pi^2*h^2/(2*m*a^2)",
+    "symbols": {
+      "n": "integer",
+      "h": "positive",
+      "m": "positive",
+      "a": "positive"
+    },
+    "dims": {
+      "h": {
+        "M": 1,
+        "L": 2,
+        "T": -1
+      },
+      "m": {
+        "M": 1
+      },
+      "a": {
+        "L": 1
+      }
+    },
+    "answer_dims": {
+      "M": 1,
+      "L": 2,
+      "T": -2
+    }
+  },
+  {
+    "id": "well_state",
+    "question": "Normalised eigenfunctions of the infinite well on [0, a].",
+    "reference": "sqrt(2/a)*sin(n*pi*x/a)",
+    "symbols": {
+      "n": "integer",
+      "x": "positive",
+      "a": "positive"
+    },
+    "dims": {
+      "x": {
+        "L": 1
+      },
+      "a": {
+        "L": 1
+      }
+    },
+    "answer_dims": {
+      "L": -0.5
+    },
+    "governing": "diff(u,x,2)+(n*pi/a)^2*u",
+    "conventions": [
+      {
+        "name": "overall sign (phase) of an eigenfunction",
+        "sign": true
+      }
+    ]
+  },
+  {
+    "id": "chain_extension",
+    "question": "Mean extension of a freely jointed chain of N links of length b under force F at thermal energy k (k = k_B T).",
+    "reference": "N*b*(coth(F*b/k)-k/(F*b))",
+    "symbols": {
+      "N": "positive",
+      "b": "positive",
+      "F": "positive",
+      "k": "positive"
+    },
+    "dims": {
+      "b": {
+        "L": 1
+      },
+      "F": {
+        "M": 1,
+        "L": 1,
+        "T": -2
+      },
+      "k": {
+        "M": 1,
+        "L": 2,
+        "T": -2
+      }
+    },
+    "answer_dims": {
+      "L": 1
+    },
+    "limits": [
+      {
+        "symbol": "F",
+        "to": "0"
+      }
+    ]
+  },
+  {
+    "id": "dimer_gap",
+    "question": "Singlet-triplet gap of H = J S1.S2 for two spin-1/2 sites, with S the spin operators.",
+    "reference": "J",
+    "symbols": {
+      "J": "positive"
+    },
+    "dims": {
+      "J": {
+        "M": 1,
+        "L": 2,
+        "T": -2
+      }
+    },
+    "answer_dims": {
+      "M": 1,
+      "L": 2,
+      "T": -2
+    },
+    "conventions": [
+      {
+        "name": "Pauli matrices in place of spin operators",
+        "replace": {
+          "J": "4*J"
+        }
+      }
+    ]
+  },
+  {
+    "id": "radial_flow",
+    "question": "Steady radial pressure between p1 at r=a and p2 at r=b.",
+    "reference": "p1+(p2-p1)*log(r/a)/log(b/a)",
+    "symbols": {
+      "p1": "positive",
+      "p2": "positive",
+      "r": "positive",
+      "a": "positive",
+      "b": "positive"
+    },
+    "dims": {
+      "p1": {
+        "P": 1
+      },
+      "p2": {
+        "P": 1
+      },
+      "r": {
+        "L": 1
+      },
+      "a": {
+        "L": 1
+      },
+      "b": {
+        "L": 1
+      }
+    },
+    "answer_dims": {
+      "P": 1
+    },
+    "governing": "diff(r*diff(u,r),r)/r",
+    "conditions": [
+      {
+        "at": {
+          "r": "a"
+        },
+        "equals": "p1"
+      },
+      {
+        "at": {
+          "r": "b"
+        },
+        "equals": "p2"
+      }
+    ]
+  },
+  {
+    "id": "broken_reference",
+    "question": "Deliberately wrong reference: decay rate is missing a factor pi^2.",
+    "reference": "U*sin(pi*x/L)*exp(-D*t/L^2)",
+    "symbols": {
+      "U": "positive",
+      "x": "positive",
+      "L": "positive",
+      "D": "positive",
+      "t": "positive"
+    },
+    "governing": "diff(u,t)-D*diff(u,x,2)"
+  }
+]

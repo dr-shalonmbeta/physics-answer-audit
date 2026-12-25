@@ -1,0 +1,13 @@
+{"item": "heat_mode", "answer": "U*sin(pi*x/L)/exp(D*(pi/L)^2*t)", "expect": "equivalent", "steps": [{"expr": "U*sin(pi*x/L)*exp(-(pi/L)^2*D*t)", "by": "separation"}, {"expr": "U*sin(pi*x/L)/exp(D*(pi/L)^2*t)", "by": "algebra"}]}
+{"item": "heat_mode", "answer": "U*sin(pi*x/L)*exp(D*pi^2*t/L^2)", "expect": "not_equivalent"}
+{"item": "heat_mode", "answer": "U*sin(pi*x/L)*exp(-D*pi^2*t/L)", "expect": "dimensionally_inconsistent"}
+{"item": "well_energy", "answer": "(n*pi*h/a)^2/(2*m)", "expect": "equivalent", "steps": [{"expr": "(n*pi*h/a)^2/(2*m)", "by": "boundary conditions"}]}
+{"item": "well_energy", "answer": "n^2*pi^2*h^2/(2*m*a^2)", "expect": "equivalent", "steps": [{"expr": "n^2*pi^2*h^2/(2*m*a^2)", "by": "pattern_guess"}]}
+{"item": "well_energy", "answer": "n^2*pi^2*h^2/(2*m*a^2)", "expect": "equivalent", "steps": [{"expr": "(n*pi*h/a)^2/(2*m)", "by": "boundary conditions"}, {"expr": "n^2*pi^2*h^2/(m*a^2)", "by": "algebra"}, {"expr": "n^2*pi^2*h^2/(2*m*a^2)", "by": "algebra"}]}
+{"item": "well_state", "answer": "-sqrt(2/a)*sin(n*pi*x/a)", "expect": "equivalent_under_convention", "steps": [{"expr": "-sqrt(2/a)*sin(n*pi*x/a)", "by": "normalisation"}]}
+{"item": "well_state", "answer": "sin(n*pi*x/a)", "expect": "dimensionally_inconsistent"}
+{"item": "chain_extension", "answer": "N*b*(1/tanh(F*b/k)-k/(F*b))", "expect": "equivalent", "steps": [{"expr": "N*b*(cosh(F*b/k)/sinh(F*b/k)-k/(F*b))", "by": "partition function"}, {"expr": "N*b*(1/tanh(F*b/k)-k/(F*b))", "by": "algebra"}]}
+{"item": "chain_extension", "answer": "N*b^2*F/(3*k)", "expect": "limit_only"}
+{"item": "dimer_gap", "answer": "4*J", "expect": "equivalent_under_convention", "steps": [{"expr": "J+3*J", "by": "eigenvalues"}, {"expr": "4*J", "by": "algebra"}]}
+{"item": "radial_flow", "answer": "(p1*log(b/r)+p2*log(r/a))/log(b/a)", "expect": "equivalent", "steps": [{"expr": "(p1*log(b/r)+p2*log(r/a))/log(b/a)", "by": "boundary conditions"}]}
+{"item": "broken_reference", "answer": "U*sin(pi*x/L)*exp(-D*pi^2*t/L^2)", "expect": "bad_reference"}
